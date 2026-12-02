@@ -1,4 +1,4 @@
-// Wordweave: the word list. The full list (9,505 common English words)
+// Wordweave: the word list. The full list (2,959 common English words)
 // lives in game/words.txt and is fetched over the same static server that
 // serves the game; a small built-in list keeps the game working even if
 // that fetch fails (for example when the page is opened from disk).
