@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordweave — weave words into a crossword, against the clock</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">W</span>
+    <span class="brand-name">WORDWEAVE</span>
+    <span class="brand-tag">weave words into a crossword</span>
+  </div>
+  <div class="hud">
+    <div class="hud-item featured" title="Words with this letter score double">
+      <span class="hud-label">Featured letter</span>
+      <span class="hud-value" id="featured-letter">E</span>
+      <span class="hud-note">×2 points</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">Time</span>
+      <span class="hud-value" id="timer">2:00</span>
+      <span class="timer-track"><span class="timer-bar" id="timer-bar"></span></span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">Score</span>
+      <span class="hud-value" id="score">0</span>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="board-side">
+    <div class="board" id="board" aria-label="Crossword board"></div>
+    <p class="board-hint">Click a tile to anchor your next word there. The ghost tiles show where it would land.</p>
+  </section>
+
+  <aside class="panel">
+    <div class="input-row">
+      <input id="word-input" type="text" autocomplete="off" autocapitalize="off"
+        spellcheck="false" maxlength="12" placeholder="Type a word…" aria-label="Word to place">
+      <button id="place-btn" class="btn primary">Place ⏎</button>
+    </div>
+    <p class="preview" id="preview">Type a word to see where it would land.</p>
+    <p class="message" id="message" role="status"></p>
+    <div class="btn-row">
+      <button id="dir-btn" class="btn">Direction: Auto</button>
+      <button id="hint-btn" class="btn">Hint</button>
+      <button id="clear-btn" class="btn">Clear</button>
+      <button id="howto-btn" class="btn">How to play</button>
+      <button id="new-btn" class="btn">New game</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="stat-label">Words woven</span><span class="stat-value" id="words-count">0</span></div>
+      <div class="stat"><span class="stat-label">Best word</span><span class="stat-value" id="best-word">—</span></div>
+    </div>
+
+    <h2 class="placed-title">Woven so far</h2>
+    <div class="placed-list" id="placed-list"></div>
+    <p class="panel-foot">120 seconds a round. Longer words, more crossings and side words score more. Words with the featured letter score double.</p>
+  </aside>
+</main>
+
+<div class="overlay" id="overlay-howto" hidden>
+  <div class="card">
+    <p class="card-kicker">A word game in two minutes</p>
+    <h1 class="card-title">WORDWEAVE</h1>
+    <p class="card-tag">Weave words into a crossword — against the clock.</p>
+    <ol class="rules">
+      <li><strong>Type any real word</strong> (3 letters or more) and press Enter.</li>
+      <li>It must <strong>cross a word already on the board</strong> at a matching letter. The game finds the best crossing for you and shows it as ghost tiles.</li>
+      <li><strong>Longer words, more crossings and side words score more.</strong> Words with the <strong>featured letter</strong> score double.</li>
+    </ol>
+    <p class="card-twist">The twist: every word you place becomes part of the board. The crossword you build is the puzzle you solve — a good weave opens new crossings, a careless one boxes you in.</p>
+    <p class="card-controls">Type letters · Enter to place · Click a tile to anchor a word there · Direction button forces across or down · Hint finds a word that fits · 120 seconds a round.</p>
+    <button id="start-btn" class="btn primary big">Start weaving</button>
+  </div>
+</div>
+
+<div class="overlay" id="overlay-end" hidden>
+  <div class="card">
+    <p class="card-kicker">Time's up</p>
+    <h1 class="card-title">Round over</h1>
+    <div class="end-stats" id="end-stats"></div>
+    <button id="again-btn" class="btn primary big">Weave again</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
